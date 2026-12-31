@@ -1,0 +1,12 @@
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.ipa
+*.xcarchive
+*.dSYM.zip
+*.p8
+*.p12
+*.cer
+*.mobileprovision

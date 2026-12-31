@@ -1,0 +1,95 @@
+name: LongScreenshot
+options:
+  bundleIdPrefix: com.clearsky
+  deploymentTarget:
+    iOS: "18.0"
+  developmentLanguage: zh-Hans
+  createIntermediateGroups: true
+settings:
+  base:
+    APP_DISPLAY_NAME: 一图到底
+    SWIFT_VERSION: "6.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "2"
+  configs:
+    Debug:
+      SWIFT_OPTIMIZATION_LEVEL: "-O"
+targets:
+  LongScreenshot:
+    type: application
+    platform: iOS
+    sources:
+      - LongScreenshot
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.clearsky.longscreenshot
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    info:
+      path: LongScreenshot/Info.plist
+      properties:
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [zh-Hans]
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSPhotoLibraryAddUsageDescription: 用于把拼接好的长图保存到你的相册。
+        NSPhotoLibraryUsageDescription: 只在你点“删除原图”时使用，用来从相册删掉这次的原图。照片不会上传。
+        PHPhotoLibraryPreventAutomaticLimitedAccessAlert: true
+        NSScreenCaptureUsageDescription: 滚动截图时读取屏幕画面并在本机拼接成长图，画面不会上传。
+        UIBackgroundModes: [screen-capture]
+        NSSupportsLiveActivities: true
+        ITSAppUsesNonExemptEncryption: false
+    dependencies:
+      - target: LongScreenshotControls
+  LongScreenshotControls:
+    type: app-extension
+    platform: iOS
+    sources:
+      - LongScreenshotControls
+      - LongScreenshot/Control/AppName.swift
+      - LongScreenshot/Control/Palette.swift
+      - LongScreenshot/Control/ToggleScrollCaptureIntent.swift
+      - LongScreenshot/Control/ScrollActivityAttributes.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.clearsky.longscreenshot.controls
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) CONTROL_EXTENSION
+    info:
+      path: LongScreenshotControls/Info.plist
+      properties:
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+  LongScreenshotTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: LongScreenshotTests
+        excludes: ["Fixtures/**"]
+      - path: LongScreenshotTests/Fixtures
+        buildPhase: resources
+    dependencies:
+      - target: LongScreenshot
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.clearsky.longscreenshot.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  LongScreenshot:
+    build:
+      targets:
+        LongScreenshot: all
+        LongScreenshotTests: [test]
+    test:
+      targets:
+        - LongScreenshotTests
